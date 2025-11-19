@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        /* Search + Filter */
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .login-btn {
+            margin-right: 500px;
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        /* Cards Grid */
+        .card-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media(min-width:600px) {
+            .card-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(min-width:900px) {
+            .card-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card img {
+            width: 100%;
+        }
+
+        .card-body {
+            padding: 10px;
+        }
+
+        .card-body h3 {
+            margin: 0 0 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- boostrap -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">MyBrand</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">men</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">women</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                    </li>
+                </ul>
+                <a href="login.html" class="btn btn-primary">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <img src="" alt="">
+    <h2>Product List</h2>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search products...">
+        <select id="filterCategory">
+            <option value="">All Categories</option>
+            <option value="Clothes">Clothes</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Electronics">Electronics</option>
+        </select>
+    </div>
+
+    <div class="card-container" id="cardList"></div>
+
+    <script>
+        const API = "http://localhost:3000/products";
+        const cardList = document.getElementById("cardList");
+        const searchInput = document.getElementById("search");
+        const filterCategory = document.getElementById("filterCategory");
+
+        let allProducts = [];
+
+        // Load Data
+        async function loadData() {
+            const res = await fetch(API);
+            allProducts = await res.json();
+            display(allProducts);
+        }
+
+        // Display Cards
+        function display(products) {
+            cardList.innerHTML = "";
+
+            products.forEach(p => {
+                const card = `
+                    <div class="card" onclick="openDetails(${p.id})">
+                        <img src="${p.image}">
+                        <div class="card-body">
+                            <h3>${p.name}</h3>
+                            <p>₹${p.price}</p>
+                        </div>
+                    </div>
+                `;
+                cardList.innerHTML += card;
+            });
+        }
+
+        // Redirect to Description Page
+        function openDetails(id) {
+            window.location.href = `details.html?id=${id}`;
+        }
+
+        // Search + Filter Together
+        function applyFilters() {
+            const searchText = searchInput.value.toLowerCase();
+            const category = filterCategory.value;
+
+            let filtered = allProducts.filter(p =>
+                p.name.toLowerCase().includes(searchText)
+            );
+
+            if (category !== "") {
+                filtered = filtered.filter(p => p.category === category);
+            }
+
+            display(filtered);
+        }
+
+        searchInput.addEventListener("input", applyFilters);
+        filterCategory.addEventListener("change", applyFilters);
+
+        loadData();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Red Shirt",
+      "price": 499,
+      "category": "Clothes",
+      "image": "./image/1.jpg",
+      "description": "A bright red stylish shirt."
+    },
+    {
+      "id": 2,
+      "name": "Blue Shoes",
+      "price": 899,
+      "category": "Shoes",
+      "image": "./image/2.jpg",
+      "description": "Comfortable running shoes."
+    },
+    {
+      "id": 3,
+      "name": "Smart Watch",
+      "price": 1999,
+      "category": "Electronics",
+      "image": "",
+      "description": "Track your fitness and health."
+    },
+    {
+      "id": 4,
+      "name": "Black Jacket",
+      "price": 1499,
+      "category": "Clothes",
+      "image": "./image/4.jpg",
+      "description": "Warm winter jacket."
+    },
+    {
+      "id": 5,
+      "name": "casio watch",
+      "price": 2099,
+      "category": "Electronics",
+      "image": "./image/5.jpg",
+      "description": "Good digital watch."
+    }
+    ]
+    }
